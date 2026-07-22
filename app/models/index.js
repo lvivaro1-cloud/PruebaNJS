@@ -1,5 +1,5 @@
 // Cargamos el archivo de configuración que contiene los datos de conexión a la base de datos
-const dbConfig = require("../config/db.config.js");
+/*const dbConfig = require("../config/db.config.js");
 
 // Importamos Sequelize, el ORM que nos permite trabajar con PostgreSQL como objetos JS
 const Sequelize = require("sequelize");
@@ -43,4 +43,44 @@ db.clientes = require("./cliente.model.js")(sequelize, Sequelize);
 // Ejemplo: db.productos = require("./producto.model.js")(sequelize, Sequelize);
 
 // Exportamos el objeto `db` para que pueda ser usado por otros módulos (por ejemplo, en el `server.js`)
+module.exports = db; 
+*/
+
+// Cargamos el archivo de configuración que contiene los datos de conexión a la base de datos
+const dbConfig = require("../config/db.config.js");
+
+// Importamos Sequelize
+const Sequelize = require("sequelize");
+
+// Creamos la conexión
+const sequelize = new Sequelize(dbConfig.DB, dbConfig.USER, dbConfig.PASSWORD, {
+  host: dbConfig.HOST,
+  dialect: dbConfig.dialect,
+
+  dialectOptions: {
+    ssl: {
+      require: true,
+      rejectUnauthorized: false
+    }
+  },
+
+  pool: {
+    max: dbConfig.pool.max,
+    min: dbConfig.pool.min,
+    acquire: dbConfig.pool.acquire,
+    idle: dbConfig.pool.idle
+  }
+});
+
+// Creamos el objeto db
+const db = {};
+
+db.Sequelize = Sequelize;
+db.sequelize = sequelize;
+
+// Modelos
+db.clientes = require("./cliente.model.js")(sequelize, Sequelize);
+db.proveedores = require("./proveedores.model.js")(sequelize, Sequelize);
+
+// Exportamos el objeto
 module.exports = db;
