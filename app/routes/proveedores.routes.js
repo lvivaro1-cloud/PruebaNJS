@@ -7,7 +7,7 @@ module.exports = app => {
     // Crear un nuevo proveedor
     router.post("/create/", proveedores.create);
 
-    // Obtener todos los proveedores
+    // Obtener todos los provee dores
     router.get("/", proveedores.findAll);
 
     // Obtener todos los proveedores activos
